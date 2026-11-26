@@ -1,0 +1,18 @@
+# Secrets & environment
+.env
+
+# Logs & caches (stored in ~/Library/Application Support/RobloxNotifier/)
+notifier.log*
+user_id_cache.json
+*.log
+
+# py2app build artifacts
+dist/
+build/
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
