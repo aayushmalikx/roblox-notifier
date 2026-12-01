@@ -116,7 +116,13 @@ def fetch_presences(user_ids: list, cookie: str = "") -> dict:
 
 
 def format_notification(display_name: str, status: int, location: str) -> tuple:
-    """Return (title, subtitle, message) for an offline -> online transition."""
+    """Return (title, subtitle, message) for an offline/online presence transition."""
+    if status == 0:
+        return (
+            "Roblox Notifier",
+            f"{display_name} is Offline",
+            f"{display_name} went offline.",
+        )
     if status == 2:
         game = location if location and location.lower() != "website" else "a game"
         return (

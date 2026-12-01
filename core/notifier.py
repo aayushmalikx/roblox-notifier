@@ -162,7 +162,9 @@ class PresenceMonitor:
                         udata["last_checked"] = now_str
                         udata["last_location"] = loc
 
-                        if prev == 0 and curr in (1, 2, 3) and key not in self.muted:
+                        went_online = prev == 0 and curr in (1, 2, 3)
+                        went_offline = prev in (1, 2, 3) and curr == 0
+                        if (went_online or went_offline) and key not in self.muted:
                             notifications.append(
                                 format_notification(udata["display_name"], curr, loc)
                             )
